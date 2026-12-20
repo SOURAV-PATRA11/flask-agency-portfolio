@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Project | {{ brand_name }}{% endblock %}
+{% block content %}<section class="section admin-section"><div class="container form-narrow"><div class="eyebrow">PORTFOLIO MANAGEMENT</div><h1>{{ "Edit project" if project else "Add a project" }}</h1><form method="POST" class="contact-form">
+<label>Project title<input name="title" required value="{{ project.title if project else '' }}"></label>
+<label>Category<input name="category" required placeholder="e.g. AI & Automation" value="{{ project.category if project else '' }}"></label>
+<label class="full-field">Short description<textarea name="summary" rows="4" required>{{ project.summary if project else '' }}</textarea></label>
+<label class="full-field">Technologies<input name="technologies" placeholder="Python, Flask, SQLite" value="{{ project.technologies if project else '' }}"></label>
+<label class="full-field">Project URL (optional)<input type="url" name="project_url" value="{{ project.project_url if project else '' }}"></label>
+<label class="check-label full-field"><input type="checkbox" name="is_featured" {% if project and project.is_featured %}checked{% endif %}> Feature on homepage</label>
+<div class="full-field form-actions"><button class="btn btn-primary" type="submit">Save project</button><a class="text-link" href="{{ url_for('admin_dashboard') }}">Cancel</a></div>
+</form></div></section>{% endblock %}

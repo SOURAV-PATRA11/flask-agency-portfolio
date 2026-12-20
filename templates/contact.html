@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Contact | {{ brand_name }}{% endblock %}
+{% block content %}<section class="page-hero section"><div class="container"><div class="eyebrow">LET'S MAKE IT HAPPEN</div><h1>Tell us what<br><span class="gradient-text">you're working on.</span></h1><p>Share a little about your challenge. We'll review your inquiry and discuss the next steps.</p></div></section>
+<section class="section"><div class="container contact-layout"><div class="contact-aside"><h2>Good projects<br>start with a conversation.</h2><p>Whether you need a new application, an AI proof of concept or help automating a process, tell us what you have in mind.</p><div class="contact-note"><span>✉</span><div><b>Project inquiry</b><small>Use the form and include as much detail as you can.</small></div></div><div class="contact-note"><span>⌁</span><div><b>Working remotely</b><small>Based in India · Open to remote projects</small></div></div></div>
+<form class="contact-form" method="POST">
+<label>Your name<input name="name" required maxlength="120" placeholder="e.g. Alex Morgan"></label>
+<label>Email address<input type="email" name="email" required maxlength="180" placeholder="you@company.com"></label>
+<label>What do you need?<select name="service"><option value="">Select a service</option><option>Custom software development</option><option>Agentic AI / RAG</option><option>Workflow automation</option><option>API integration</option><option>Other</option></select></label>
+<label>Estimated budget<select name="budget"><option value="">Choose a range (optional)</option><option>Under ₹25,000</option><option>₹25,000 – ₹75,000</option><option>₹75,000 – ₹2,00,000</option><option>Above ₹2,00,000</option><option>Need guidance</option></select></label>
+<label class="full-field">Project details<textarea name="message" required rows="5" placeholder="What problem are you trying to solve? What would a successful outcome look like?"></textarea></label>
+<div class="full-field"><button class="btn btn-primary" type="submit">Send project inquiry ↗</button><small class="form-note">Your details will be stored securely in this website's inquiry dashboard.</small></div>
+</form></div></section>{% endblock %}
